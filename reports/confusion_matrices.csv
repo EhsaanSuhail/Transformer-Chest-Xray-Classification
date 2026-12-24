@@ -1,0 +1,31 @@
+split,architecture,finding,threshold,tp,fp,fn,tn,model
+validation,DenseNet-121,Pneumonia,0.1584345996379852,45,213,123,3421,densenet
+validation,DenseNet-121,Atelectasis,0.2961451113224029,1195,796,383,1428,densenet
+validation,DenseNet-121,Cardiomegaly,0.4543208181858063,205,141,144,3312,densenet
+validation,DenseNet-121,Effusion,0.281109482049942,1345,540,282,1635,densenet
+validation,DenseNet-121,Fibrosis,0.2377528697252273,108,123,160,3411,densenet
+validation,ViT-S/16,Pneumonia,0.1922358870506286,49,260,119,3374,vit
+validation,ViT-S/16,Atelectasis,0.4144248068332672,1219,817,359,1407,vit
+validation,ViT-S/16,Cardiomegaly,0.2848743498325348,207,132,142,3321,vit
+validation,ViT-S/16,Effusion,0.272508293390274,1320,526,307,1649,vit
+validation,ViT-S/16,Fibrosis,0.1218946576118469,105,174,163,3360,vit
+validation,CNN-Transformer hybrid,Pneumonia,0.0886623486876487,66,532,102,3102,hybrid
+validation,CNN-Transformer hybrid,Atelectasis,0.2730894684791565,1292,994,286,1230,hybrid
+validation,CNN-Transformer hybrid,Cardiomegaly,0.3841609954833984,184,119,165,3334,hybrid
+validation,CNN-Transformer hybrid,Effusion,0.2052962034940719,1350,524,277,1651,hybrid
+validation,CNN-Transformer hybrid,Fibrosis,0.0967057943344116,133,273,135,3261,hybrid
+test,DenseNet-121,Pneumonia,0.1584345996379852,191,778,364,7203,densenet
+test,DenseNet-121,Atelectasis,0.2961451113224029,2249,1976,1030,3281,densenet
+test,DenseNet-121,Cardiomegaly,0.4543208181858063,587,343,482,7124,densenet
+test,DenseNet-121,Effusion,0.281109482049942,4127,1823,531,2055,densenet
+test,DenseNet-121,Fibrosis,0.2377528697252273,107,205,328,7896,densenet
+test,ViT-S/16,Pneumonia,0.1922358870506286,216,862,339,7119,vit
+test,ViT-S/16,Atelectasis,0.4144248068332672,2289,1886,990,3371,vit
+test,ViT-S/16,Cardiomegaly,0.2848743498325348,520,249,549,7218,vit
+test,ViT-S/16,Effusion,0.272508293390274,4090,1854,568,2024,vit
+test,ViT-S/16,Fibrosis,0.1218946576118469,141,324,294,7777,vit
+test,CNN-Transformer hybrid,Pneumonia,0.0886623486876487,250,1359,305,6622,hybrid
+test,CNN-Transformer hybrid,Atelectasis,0.2730894684791565,2576,2751,703,2506,hybrid
+test,CNN-Transformer hybrid,Cardiomegaly,0.3841609954833984,522,272,547,7195,hybrid
+test,CNN-Transformer hybrid,Effusion,0.2052962034940719,4136,1858,522,2020,hybrid
+test,CNN-Transformer hybrid,Fibrosis,0.0967057943344116,155,489,280,7612,hybrid

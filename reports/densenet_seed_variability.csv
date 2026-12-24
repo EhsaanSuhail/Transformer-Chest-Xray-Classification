@@ -1,0 +1,4 @@
+run,seed,best_val_macro_auroc,best_val_macro_ap
+cnn_bce_20261026-171105,42,0.8231,0.5353
+D1_baseline_s43,43,0.814,0.5189
+D3_baseline_s44,44,0.8151,0.5269
