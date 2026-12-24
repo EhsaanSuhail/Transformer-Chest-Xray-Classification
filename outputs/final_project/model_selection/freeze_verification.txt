@@ -1,0 +1,21 @@
+Freeze verification 2026-11-08 20:13:33
+freeze record C:\ChestXray\cxr_multilabel\outputs\final_project\model_selection\model_selection_freeze.json SHA-256 fc0e3dd3363a178c7e09f5dc8e9f9b2042ea890d99c3aef91743d8ccdce24a5b = seal: PASS
+PASS DenseNet-121             checkpoint       4c3f3f782592f389e55f48e8990bba685d56a6c8527de4d065df7c8cf0f68bf1
+PASS DenseNet-121             config           ad1fde3c06b4f4d74411b7603ddfcfbfb500219ade1521dfa38663831481c033
+PASS DenseNet-121             thresholds_file  d727ea263bfb38d438f7ae1fde19e7549c56e121c507ef6df90b13699a08a526
+PASS DenseNet-121             test_predictions 8f71ba42c118c380d582a152bd8db86cc183de36f30208fdb67570eed78a8789
+PASS DenseNet-121             test_access_log  c742788b6eb9df2027a24189538bda528324fd9d6bb334c09fc4f009d8b9f9cf
+PASS DenseNet-121             thresholds equal thresholds.json; thresholds.json checkpoint_sha256 = frozen best.pt
+PASS ViT-S/16                 checkpoint       e230db8e2d64caf67bd977af319b6718c6575f05552baa42de60cf7304e3031a
+PASS ViT-S/16                 config           55c61a89289f4dc18073e1a5a6ea7cb33316329d480b09e1b8bb459b45f88ff6
+PASS ViT-S/16                 thresholds_file  cfb53bd2f7d2de4375ceaf422b8460b915133c7a26923494b004c837bd33b18c
+PASS ViT-S/16                 test_predictions 13f2ad46a587b3bca8ae91ec4047aec8e5b6da5aaf04b8e543bc1bcca0196500
+PASS ViT-S/16                 test_access_log  66d036df30515aad14ae81b86a5624e8e110f2ce235e83c392dd0e2affa7d3f4
+PASS ViT-S/16                 thresholds equal thresholds.json; thresholds.json checkpoint_sha256 = frozen best.pt
+PASS CNN-Transformer hybrid   checkpoint       1397de0f10269c377ad6ac09f6ad4c5d6773e8cde6e0bde8f40870ad018be519
+PASS CNN-Transformer hybrid   config           08e0b4e20923fc3e8453d38b84c8b8613154414d360c03dbc2e8fc45ceb33745
+PASS CNN-Transformer hybrid   thresholds_file  507d9f6fe5b9a2ce71faa1f40a9f743d947bc9d982e1a17b98b1e543102c53a6
+PASS CNN-Transformer hybrid   test_predictions 73ac6bc5070b689bf6056b139464aff1420a9e61d9895c91b7e2a54fd1a41637
+PASS CNN-Transformer hybrid   test_access_log  c68ea04948ddc876e6cf5cb3b9e6e05273d5fdae7176f61e1ac194713918c147
+PASS CNN-Transformer hybrid   thresholds equal thresholds.json; thresholds.json checkpoint_sha256 = frozen best.pt
+RESULT PASS

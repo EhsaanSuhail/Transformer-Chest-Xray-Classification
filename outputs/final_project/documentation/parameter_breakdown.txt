@@ -1,0 +1,10 @@
+Hybrid parameter breakdown (from models/cnn_transformer_hybrid.py)
+  DenseNet stem + blocks 1-3 (pretrained): 4,261,120
+  transition-3 BN (pretrained):            2,048
+  token projection 1x1 conv (new):         393,600
+  4 Transformer encoder layers (new):      7,097,856
+  final LayerNorm + head (new):            2,693
+  total 11,757,317; randomly initialised 7,494,149 (63.7%)
+DenseNet-121:
+  dense block 4 + norm5: 2,160,128; classifier 5,125; total 6,952,709
+ViT-S/16: total 21,470,981; head 1,925

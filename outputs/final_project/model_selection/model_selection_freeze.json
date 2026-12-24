@@ -1,0 +1,164 @@
+{
+  "created": "2026-11-08 19:52:22",
+  "selection_date": "2026-11-08",
+  "selected_final_model": "DenseNet-121",
+  "selected_run": "cnn_bce_20261026-171105",
+  "evaluation_scope": "all three architectures are frozen and reported on the test split for the research comparison; DenseNet-121 is the selected final model",
+  "selection_rule": [
+    "1. Primary: validation macro AUROC (the project's checkpoint-selection metric since October 2026).",
+    "2. Secondary: validation macro AP.",
+    "3. Focus findings: Pneumonia and Fibrosis AUROC/AP.",
+    "4. Then overfitting behaviour, stability, model size and inference cost.",
+    "A model is preferred only if it is not worse on criteria 1-2; paired patient-bootstrap CIs decide whether a difference is distinguishable from patient-sampling noise."
+  ],
+  "rationale": [
+    "DenseNet-121 has the highest validation macro AUROC (0.8231) and macro AP (0.5353).",
+    "Versus the hybrid: +0.0112 AUROC [+0.0021, +0.0194] and +0.0200 AP [+0.0065, +0.0324] (CIs exclude 0).",
+    "Versus ViT-S/16: +0.0044 AUROC [-0.0043, +0.0125] and +0.0108 AP [-0.0039, +0.0235] (CIs include 0: not distinguishable); Fibrosis AUROC +0.0200 [+0.0025, +0.0366] and AP +0.0574 [+0.0186, +0.0926].",
+    "Smallest model (6.95M parameters, 27 MiB checkpoint); most extensively verified (Phases 1-5 retained it).",
+    "Caveats: the DenseNet-ViT gap is smaller than DenseNet's seed-to-seed spread (seeds 42/43/44: 0.8231/0.8140/0.8151, SD 0.0050); ViT overfits more slowly and is faster at inference."
+  ],
+  "frozen_models": {
+    "DenseNet-121": {
+      "run": "cnn_bce_20261026-171105",
+      "checkpoint": {
+        "path": "C:\\ChestXray\\cxr_multilabel\\outputs\\cnn_bce_20261026-171105\\best.pt",
+        "sha256": "4c3f3f782592f389e55f48e8990bba685d56a6c8527de4d065df7c8cf0f68bf1",
+        "bytes": 28417873
+      },
+      "config": {
+        "path": "C:\\ChestXray\\cxr_multilabel\\outputs\\cnn_bce_20261026-171105\\config.yaml",
+        "sha256": "ad1fde3c06b4f4d74411b7603ddfcfbfb500219ade1521dfa38663831481c033",
+        "bytes": 1552
+      },
+      "thresholds_file": {
+        "path": "C:\\ChestXray\\cxr_multilabel\\outputs\\cnn_bce_20261026-171105\\thresholds.json",
+        "sha256": "d727ea263bfb38d438f7ae1fde19e7549c56e121c507ef6df90b13699a08a526",
+        "bytes": 592
+      },
+      "thresholds": {
+        "Pneumonia": 0.15843459963798523,
+        "Atelectasis": 0.29614511132240295,
+        "Cardiomegaly": 0.4543208181858063,
+        "Effusion": 0.281109482049942,
+        "Fibrosis": 0.23775286972522736
+      },
+      "threshold_rule": "per-finding F1-maximising threshold on the validation split (method f1)",
+      "best_epoch": 5,
+      "validation_macro_auroc": 0.8230857673214462,
+      "validation_macro_ap": 0.5353002700994595,
+      "test_predictions": {
+        "path": "C:\\ChestXray\\cxr_multilabel\\outputs\\cnn_bce_20261026-171105\\test_predictions.csv",
+        "sha256": "8f71ba42c118c380d582a152bd8db86cc183de36f30208fdb67570eed78a8789",
+        "bytes": 771148,
+        "source": "evaluate.py run of 2026-10-26 (the only test evaluation of this checkpoint)"
+      },
+      "test_access_log": {
+        "path": "C:\\ChestXray\\cxr_multilabel\\outputs\\cnn_bce_20261026-171105\\test_access_log.csv",
+        "sha256": "c742788b6eb9df2027a24189538bda528324fd9d6bb334c09fc4f009d8b9f9cf",
+        "bytes": 168
+      }
+    },
+    "ViT-S/16": {
+      "run": "vit_bce_20261026-173948",
+      "checkpoint": {
+        "path": "C:\\ChestXray\\cxr_multilabel\\outputs\\vit_bce_20261026-173948\\best.pt",
+        "sha256": "e230db8e2d64caf67bd977af319b6718c6575f05552baa42de60cf7304e3031a",
+        "bytes": 85944911
+      },
+      "config": {
+        "path": "C:\\ChestXray\\cxr_multilabel\\outputs\\vit_bce_20261026-173948\\config.yaml",
+        "sha256": "55c61a89289f4dc18073e1a5a6ea7cb33316329d480b09e1b8bb459b45f88ff6",
+        "bytes": 1553
+      },
+      "thresholds_file": {
+        "path": "C:\\ChestXray\\cxr_multilabel\\outputs\\vit_bce_20261026-173948\\thresholds.json",
+        "sha256": "cfb53bd2f7d2de4375ceaf422b8460b915133c7a26923494b004c837bd33b18c",
+        "bytes": 594
+      },
+      "thresholds": {
+        "Pneumonia": 0.19223588705062866,
+        "Atelectasis": 0.4144248068332672,
+        "Cardiomegaly": 0.2848743498325348,
+        "Effusion": 0.27250829339027405,
+        "Fibrosis": 0.12189465761184692
+      },
+      "threshold_rule": "per-finding F1-maximising threshold on the validation split (method f1)",
+      "best_epoch": 10,
+      "validation_macro_auroc": 0.8187253434894931,
+      "validation_macro_ap": 0.5244808118086937,
+      "test_predictions": {
+        "path": "C:\\ChestXray\\cxr_multilabel\\outputs\\vit_bce_20261026-173948\\test_predictions.csv",
+        "sha256": "13f2ad46a587b3bca8ae91ec4047aec8e5b6da5aaf04b8e543bc1bcca0196500",
+        "bytes": 773954,
+        "source": "evaluate.py run of 2026-10-26 (the only test evaluation of this checkpoint)"
+      },
+      "test_access_log": {
+        "path": "C:\\ChestXray\\cxr_multilabel\\outputs\\vit_bce_20261026-173948\\test_access_log.csv",
+        "sha256": "66d036df30515aad14ae81b86a5624e8e110f2ce235e83c392dd0e2affa7d3f4",
+        "bytes": 168
+      }
+    },
+    "CNN-Transformer hybrid": {
+      "run": "hybrid_bce_20261026-181516",
+      "checkpoint": {
+        "path": "C:\\ChestXray\\cxr_multilabel\\outputs\\hybrid_bce_20261026-181516\\best.pt",
+        "sha256": "1397de0f10269c377ad6ac09f6ad4c5d6773e8cde6e0bde8f40870ad018be519",
+        "bytes": 47452405
+      },
+      "config": {
+        "path": "C:\\ChestXray\\cxr_multilabel\\outputs\\hybrid_bce_20261026-181516\\config.yaml",
+        "sha256": "08e0b4e20923fc3e8453d38b84c8b8613154414d360c03dbc2e8fc45ceb33745",
+        "bytes": 1555
+      },
+      "thresholds_file": {
+        "path": "C:\\ChestXray\\cxr_multilabel\\outputs\\hybrid_bce_20261026-181516\\thresholds.json",
+        "sha256": "507d9f6fe5b9a2ce71faa1f40a9f743d947bc9d982e1a17b98b1e543102c53a6",
+        "bytes": 594
+      },
+      "thresholds": {
+        "Pneumonia": 0.08866234868764877,
+        "Atelectasis": 0.2730894684791565,
+        "Cardiomegaly": 0.38416099548339844,
+        "Effusion": 0.20529620349407196,
+        "Fibrosis": 0.09670579433441162
+      },
+      "threshold_rule": "per-finding F1-maximising threshold on the validation split (method f1)",
+      "best_epoch": 5,
+      "validation_macro_auroc": 0.8119301964559915,
+      "validation_macro_ap": 0.5153034856430385,
+      "test_predictions": {
+        "path": "C:\\ChestXray\\cxr_multilabel\\outputs\\hybrid_bce_20261026-181516\\test_predictions.csv",
+        "sha256": "73ac6bc5070b689bf6056b139464aff1420a9e61d9895c91b7e2a54fd1a41637",
+        "bytes": 769064,
+        "source": "evaluate.py run of 2026-10-26 (the only test evaluation of this checkpoint)"
+      },
+      "test_access_log": {
+        "path": "C:\\ChestXray\\cxr_multilabel\\outputs\\hybrid_bce_20261026-181516\\test_access_log.csv",
+        "sha256": "c68ea04948ddc876e6cf5cb3b9e6e05273d5fdae7176f61e1ac194713918c147",
+        "bytes": 168
+      }
+    }
+  },
+  "test_protocol": {
+    "decision": "REUSE the single 2026-10-26 evaluate.py test run of each frozen checkpoint; do NOT re-run inference on the test split",
+    "reason": "Each frozen checkpoint was already evaluated once on the test split on 2026-10-26, before any tuning. Re-running would be a repeated test evaluation of the same checkpoints.",
+    "verification_before_use": [
+      "test_access_log.csv has exactly one row and its checkpoint_sha256 equals the frozen best.pt SHA-256",
+      "the prediction file has 8,536 rows / 1,239 patients, the image IDs, patient IDs and labels of test/labels.csv, and identical rows across the three models",
+      "the prediction file SHA-256 equals the value recorded here"
+    ],
+    "metrics": "macro and per-finding AUROC, AP, precision, recall, F1, specificity, confusion matrices, 95% paired patient-bootstrap CIs (1,000 resamples, seed 0), with the frozen validation thresholds and the same code as the validation comparison",
+    "forbidden": [
+      "tuning thresholds on test labels",
+      "changing the selected model after test results",
+      "re-evaluating any checkpoint or configuration on the test split"
+    ]
+  },
+  "disclosures": [
+    "Test results for all three checkpoints have existed since 2026-10-26 (evaluate.py, before any tuning) and were summarised in outputs/comparison_baselines_20261026/.",
+    "The experiment registry (an audit input) shows the October test macro AUROC of the three runs (DenseNet-121 0.7911, ViT-S/16 0.7928, hybrid 0.7807); these values were visible during this audit, before the freeze.",
+    "The selection rule above uses validation evidence only. It selects DenseNet-121 although ViT-S/16 has the slightly higher October test macro AUROC, so the selection is not test-driven.",
+    "Phases 1-5 (2026-11-06 to 2026-11-08) used validation data only; no test file was opened by them."
+  ]
+}

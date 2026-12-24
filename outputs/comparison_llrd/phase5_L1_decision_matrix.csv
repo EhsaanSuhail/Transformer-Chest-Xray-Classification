@@ -1,0 +1,9 @@
+experiment,criterion_group,criterion,value,result
+L1,reasonable basis,1. macro AUROC difference vs baseline >= 0,-0.00439,FAIL
+L1,reasonable basis,2. train-val loss gap 5 epochs after the selected epoch <= 0.230,0.25747,FAIL
+L1,promising,1. macro AUROC improvement >= +0.005,-0.00439,FAIL
+L1,promising,2. macro AP difference >= 0,-0.00657,FAIL
+L1,promising,3. no disease AUROC more than 0.010 below baseline (worst: Atelectasis),-0.01001,FAIL
+L1,reasonable basis,OVERALL reasonable basis,,NOT MET
+L1,promising,OVERALL promising,,NOT MET
+L1,conditional decision,follow-up rule defined before the run,,RECOMMEND: stop LLRD and retain the baseline

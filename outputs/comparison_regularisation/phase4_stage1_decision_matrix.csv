@@ -1,0 +1,17 @@
+experiment,criterion_group,criterion,value,result
+R2,reasonable basis,1. macro AUROC difference >= 0.000,0.0019,PASS
+R2,reasonable basis,2. train-val gap 5 epochs after selected <= 0.230,0.22,PASS
+R2,promising,1. macro AUROC improvement >= +0.005,0.0019,FAIL
+R2,promising,2. macro AP difference >= 0,0.0043,PASS
+R2,promising,3. no disease AUROC more than 0.010 below baseline (worst: Fibrosis),-0.0036,PASS
+R2,reasonable basis,OVERALL reasonable basis,,MET
+R2,promising,OVERALL promising,,NOT MET
+R1,reasonable basis,1. macro AUROC difference >= 0.000,-0.0011,FAIL
+R1,reasonable basis,2. train-val gap 5 epochs after selected <= 0.230,0.245,FAIL
+R1,promising,1. macro AUROC improvement >= +0.005,-0.0011,FAIL
+R1,promising,2. macro AP difference >= 0,0.0013,PASS
+R1,promising,3. no disease AUROC more than 0.010 below baseline (worst: Fibrosis),-0.0079,PASS
+R1,reasonable basis,OVERALL reasonable basis,,NOT MET
+R1,promising,OVERALL promising,,NOT MET
+R3 gate,stage 2,both R1 and R2 meet the reasonable basis,,R3 NOT JUSTIFIED
+replication gate,stage 3,at least one candidate meets 'promising',,NO REPLICATION; RETAIN BASELINE

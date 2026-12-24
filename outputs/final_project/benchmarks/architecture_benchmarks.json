@@ -1,0 +1,422 @@
+{
+  "environment": {
+    "torch": "2.14.1+cu126",
+    "cuda": "12.6",
+    "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "created": "2026-11-08 19:45:14"
+  },
+  "split": {
+    "train": {
+      "images": 16059,
+      "patients": 6830
+    },
+    "validation": {
+      "images": 3802,
+      "patients": 1708
+    },
+    "test": {
+      "images": 8536,
+      "patients": 1239
+    },
+    "overlap": {
+      "train&validation": 0,
+      "train&test": 0,
+      "validation&test": 0
+    },
+    "total_patients": 9777
+  },
+  "runs": {
+    "DenseNet-121": {
+      "run": "cnn_bce_20261026-171105",
+      "run_dir": "outputs/cnn_bce_20261026-171105",
+      "parameters": 6952709,
+      "trainable_parameters": 6952709,
+      "best_epoch": 5,
+      "epochs_run": 10,
+      "train_seconds": 1656.1999999999998,
+      "mean_epoch_s": 165.61999999999998,
+      "best_sha256": "4c3f3f782592f389e55f48e8990bba685d56a6c8527de4d065df7c8cf0f68bf1",
+      "best_bytes": 28417873,
+      "config_sha256": "ad1fde3c06b4f4d74411b7603ddfcfbfb500219ade1521dfa38663831481c033",
+      "thresholds_sha256": "d727ea263bfb38d438f7ae1fde19e7549c56e121c507ef6df90b13699a08a526",
+      "thresholds": {
+        "Pneumonia": 0.15843459963798523,
+        "Atelectasis": 0.29614511132240295,
+        "Cardiomegaly": 0.4543208181858063,
+        "Effusion": 0.281109482049942,
+        "Fibrosis": 0.23775286972522736
+      },
+      "rescored_macro_auroc": 0.8230765286491201,
+      "rescored_macro_ap": 0.5353153784266269,
+      "rescored_val_bce": 0.3182132840156555,
+      "saved_val_loss_history": 0.3182128710943671,
+      "max_prob_diff_vs_saved": 0.0010665730308532795,
+      "max_threshold_diff": 0.0003052353858947754,
+      "full_validation_pass_s": 14.078142900001694,
+      "full_pass_peak_gpu_mib": 354.89013671875,
+      "gpu_batch1": {
+        "batch": 1,
+        "repeats": 200,
+        "median_ms_per_batch": 17.08295000025828,
+        "median_ms_per_image": 17.08295000025828,
+        "p90_ms_per_image": 20.806369999263552,
+        "images_per_s": 58.53789889830977,
+        "peak_gpu_mem_mib": 48.7119140625
+      },
+      "gpu_batch64": {
+        "batch": 64,
+        "repeats": 30,
+        "median_ms_per_batch": 108.2007999993948,
+        "median_ms_per_image": 1.6906374999905438,
+        "p90_ms_per_image": 1.6921551562404602,
+        "images_per_s": 591.4928540302657,
+        "peak_gpu_mem_mib": 354.888671875
+      },
+      "cpu_batch1_fp32": {
+        "batch": 1,
+        "repeats": 30,
+        "median_ms_per_batch": 55.12975000056031,
+        "median_ms_per_image": 55.12975000056031,
+        "p90_ms_per_image": 60.58904000128678,
+        "images_per_s": 18.13902656895481
+      },
+      "cpu_threads": 14
+    },
+    "ViT-S/16": {
+      "run": "vit_bce_20261026-173948",
+      "run_dir": "outputs/vit_bce_20261026-173948",
+      "parameters": 21470981,
+      "trainable_parameters": 21470981,
+      "best_epoch": 10,
+      "epochs_run": 15,
+      "train_seconds": 2060.9,
+      "mean_epoch_s": 137.39333333333335,
+      "best_sha256": "e230db8e2d64caf67bd977af319b6718c6575f05552baa42de60cf7304e3031a",
+      "best_bytes": 85944911,
+      "config_sha256": "55c61a89289f4dc18073e1a5a6ea7cb33316329d480b09e1b8bb459b45f88ff6",
+      "thresholds_sha256": "cfb53bd2f7d2de4375ceaf422b8460b915133c7a26923494b004c837bd33b18c",
+      "thresholds": {
+        "Pneumonia": 0.19223588705062866,
+        "Atelectasis": 0.4144248068332672,
+        "Cardiomegaly": 0.2848743498325348,
+        "Effusion": 0.27250829339027405,
+        "Fibrosis": 0.12189465761184692
+      },
+      "rescored_macro_auroc": 0.8187289322218059,
+      "rescored_macro_ap": 0.5244932091807437,
+      "rescored_val_bce": 0.32707107067108154,
+      "saved_val_loss_history": 0.3270749312946509,
+      "max_prob_diff_vs_saved": 0.001605215253295933,
+      "max_threshold_diff": 0.0016823336482048035,
+      "full_validation_pass_s": 9.252198500002123,
+      "full_pass_peak_gpu_mib": 293.4326171875,
+      "gpu_batch1": {
+        "batch": 1,
+        "repeats": 200,
+        "median_ms_per_batch": 6.010899998727837,
+        "median_ms_per_image": 6.010899998727837,
+        "p90_ms_per_image": 6.9233999980497165,
+        "images_per_s": 166.36443797295627,
+        "peak_gpu_mem_mib": 134.74951171875
+      },
+      "gpu_batch64": {
+        "batch": 64,
+        "repeats": 30,
+        "median_ms_per_batch": 68.93644999945536,
+        "median_ms_per_image": 1.07713203124149,
+        "p90_ms_per_image": 1.0880009374716337,
+        "images_per_s": 928.3912937278557,
+        "peak_gpu_mem_mib": 293.43115234375
+      },
+      "cpu_batch1_fp32": {
+        "batch": 1,
+        "repeats": 30,
+        "median_ms_per_batch": 36.1117499996908,
+        "median_ms_per_image": 36.1117499996908,
+        "p90_ms_per_image": 38.26417999989644,
+        "images_per_s": 27.691817760384424
+      },
+      "cpu_threads": 14
+    },
+    "CNN-Transformer hybrid": {
+      "run": "hybrid_bce_20261026-181516",
+      "run_dir": "outputs/hybrid_bce_20261026-181516",
+      "parameters": 11757317,
+      "trainable_parameters": 11757317,
+      "best_epoch": 5,
+      "epochs_run": 10,
+      "train_seconds": 1718.3999999999999,
+      "mean_epoch_s": 171.83999999999997,
+      "best_sha256": "1397de0f10269c377ad6ac09f6ad4c5d6773e8cde6e0bde8f40870ad018be519",
+      "best_bytes": 47452405,
+      "config_sha256": "08e0b4e20923fc3e8453d38b84c8b8613154414d360c03dbc2e8fc45ceb33745",
+      "thresholds_sha256": "507d9f6fe5b9a2ce71faa1f40a9f743d947bc9d982e1a17b98b1e543102c53a6",
+      "thresholds": {
+        "Pneumonia": 0.08866234868764877,
+        "Atelectasis": 0.2730894684791565,
+        "Cardiomegaly": 0.38416099548339844,
+        "Effusion": 0.20529620349407196,
+        "Fibrosis": 0.09670579433441162
+      },
+      "rescored_macro_auroc": 0.8119216674280372,
+      "rescored_macro_ap": 0.515290802046005,
+      "rescored_val_bce": 0.32461312413215637,
+      "saved_val_loss_history": 0.3246123257795175,
+      "max_prob_diff_vs_saved": 0.0007930293819427559,
+      "max_threshold_diff": 0.003761202096939087,
+      "full_validation_pass_s": 13.208453799998097,
+      "full_pass_peak_gpu_mib": 373.1123046875,
+      "gpu_batch1": {
+        "batch": 1,
+        "repeats": 200,
+        "median_ms_per_batch": 15.568850001727697,
+        "median_ms_per_image": 15.568850001727697,
+        "p90_ms_per_image": 19.55231999927491,
+        "images_per_s": 64.2308198671725,
+        "peak_gpu_mem_mib": 78.74755859375
+      },
+      "gpu_batch64": {
+        "batch": 64,
+        "repeats": 30,
+        "median_ms_per_batch": 131.62170000032347,
+        "median_ms_per_image": 2.0565890625050542,
+        "p90_ms_per_image": 2.06064906247434,
+        "images_per_s": 486.24201024483585,
+        "peak_gpu_mem_mib": 373.11083984375
+      },
+      "cpu_batch1_fp32": {
+        "batch": 1,
+        "repeats": 30,
+        "median_ms_per_batch": 60.985250000157976,
+        "median_ms_per_image": 60.985250000157976,
+        "p90_ms_per_image": 64.74998999983654,
+        "images_per_s": 16.39740756982073
+      },
+      "cpu_threads": 14
+    }
+  },
+  "checks": [
+    {
+      "architecture": "all",
+      "check": "patient-level split",
+      "result": "PASS",
+      "detail": "train 16059/6830, validation 3802/1708, test 8536/1239 (images/patients); overlaps {'train&validation': 0, 'train&test': 0, 'validation&test': 0}; total patients 9777"
+    },
+    {
+      "architecture": "DenseNet-121",
+      "check": "config model.name and class",
+      "result": "PASS",
+      "detail": "model.name=cnn, class=DenseNet121Classifier"
+    },
+    {
+      "architecture": "DenseNet-121",
+      "check": "best.pt loads strictly into the configured architecture",
+      "result": "PASS",
+      "detail": "727 tensors, torch 2.14.1+cu126"
+    },
+    {
+      "architecture": "DenseNet-121",
+      "check": "parameter count matches train.log",
+      "result": "PASS",
+      "detail": "6,952,709 parameters (6.95M); train.log says 6.95M"
+    },
+    {
+      "architecture": "DenseNet-121",
+      "check": "config LR equals the logged peak LR",
+      "result": "PASS",
+      "detail": "config optim.lr 0.0001, history max lr 0.0001"
+    },
+    {
+      "architecture": "DenseNet-121",
+      "check": "train.log run folder and loss",
+      "result": "PASS",
+      "detail": "loss bce, CLAHE False"
+    },
+    {
+      "architecture": "DenseNet-121",
+      "check": "best epoch: history rule = best.pt = thresholds.json = train.log",
+      "result": "PASS",
+      "detail": "history rule 5, best.pt 5, thresholds.json 5, early stop after epoch 10 (history ends at 10)"
+    },
+    {
+      "architecture": "DenseNet-121",
+      "check": "best.pt stored metric = history value",
+      "result": "PASS",
+      "detail": "best.pt val_macro_auroc 0.8230857673214462, history 0.8230857673214462"
+    },
+    {
+      "architecture": "DenseNet-121",
+      "check": "best.pt SHA-256 = thresholds.json checkpoint_sha256",
+      "result": "PASS",
+      "detail": "4c3f3f782592f389e55f48e8990bba685d56a6c8527de4d065df7c8cf0f68bf1"
+    },
+    {
+      "architecture": "DenseNet-121",
+      "check": "thresholds tuned on validation (method f1)",
+      "result": "PASS",
+      "detail": "tuned_on=validation, method=f1, n=3802"
+    },
+    {
+      "architecture": "DenseNet-121",
+      "check": "re-scored validation predictions = saved validation_predictions.csv",
+      "result": "FAIL",
+      "detail": "3,802 rows, same image order and labels; max |prob difference| 1.07e-03"
+    },
+    {
+      "architecture": "DenseNet-121",
+      "check": "re-scored macro AUROC = saved validation metrics = history best",
+      "result": "PASS",
+      "detail": "re-scored 0.823077, saved 0.823086, history 0.823086"
+    },
+    {
+      "architecture": "DenseNet-121",
+      "check": "thresholds re-derived from re-scored validation predictions",
+      "result": "PASS",
+      "detail": "max |threshold difference| 3.05e-04"
+    },
+    {
+      "architecture": "ViT-S/16",
+      "check": "config model.name and class",
+      "result": "PASS",
+      "detail": "model.name=vit, class=VisionTransformer"
+    },
+    {
+      "architecture": "ViT-S/16",
+      "check": "best.pt loads strictly into the configured architecture",
+      "result": "PASS",
+      "detail": "152 tensors, torch 2.14.1+cu126"
+    },
+    {
+      "architecture": "ViT-S/16",
+      "check": "parameter count matches train.log",
+      "result": "PASS",
+      "detail": "21,470,981 parameters (21.47M); train.log says 21.47M"
+    },
+    {
+      "architecture": "ViT-S/16",
+      "check": "config LR equals the logged peak LR",
+      "result": "PASS",
+      "detail": "config optim.lr 5e-05, history max lr 5e-05"
+    },
+    {
+      "architecture": "ViT-S/16",
+      "check": "train.log run folder and loss",
+      "result": "PASS",
+      "detail": "loss bce, CLAHE False"
+    },
+    {
+      "architecture": "ViT-S/16",
+      "check": "best epoch: history rule = best.pt = thresholds.json = train.log",
+      "result": "PASS",
+      "detail": "history rule 10, best.pt 10, thresholds.json 10, early stop after epoch 15 (history ends at 15)"
+    },
+    {
+      "architecture": "ViT-S/16",
+      "check": "best.pt stored metric = history value",
+      "result": "PASS",
+      "detail": "best.pt val_macro_auroc 0.8187253434894931, history 0.8187253434894931"
+    },
+    {
+      "architecture": "ViT-S/16",
+      "check": "best.pt SHA-256 = thresholds.json checkpoint_sha256",
+      "result": "PASS",
+      "detail": "e230db8e2d64caf67bd977af319b6718c6575f05552baa42de60cf7304e3031a"
+    },
+    {
+      "architecture": "ViT-S/16",
+      "check": "thresholds tuned on validation (method f1)",
+      "result": "PASS",
+      "detail": "tuned_on=validation, method=f1, n=3802"
+    },
+    {
+      "architecture": "ViT-S/16",
+      "check": "re-scored validation predictions = saved validation_predictions.csv",
+      "result": "FAIL",
+      "detail": "3,802 rows, same image order and labels; max |prob difference| 1.61e-03"
+    },
+    {
+      "architecture": "ViT-S/16",
+      "check": "re-scored macro AUROC = saved validation metrics = history best",
+      "result": "PASS",
+      "detail": "re-scored 0.818729, saved 0.818725, history 0.818725"
+    },
+    {
+      "architecture": "ViT-S/16",
+      "check": "thresholds re-derived from re-scored validation predictions",
+      "result": "PASS",
+      "detail": "max |threshold difference| 1.68e-03"
+    },
+    {
+      "architecture": "CNN-Transformer hybrid",
+      "check": "config model.name and class",
+      "result": "PASS",
+      "detail": "model.name=hybrid, class=CNNTransformerHybrid"
+    },
+    {
+      "architecture": "CNN-Transformer hybrid",
+      "check": "best.pt loads strictly into the configured architecture",
+      "result": "PASS",
+      "detail": "581 tensors, torch 2.14.1+cu126"
+    },
+    {
+      "architecture": "CNN-Transformer hybrid",
+      "check": "parameter count matches train.log",
+      "result": "PASS",
+      "detail": "11,757,317 parameters (11.76M); train.log says 11.76M"
+    },
+    {
+      "architecture": "CNN-Transformer hybrid",
+      "check": "config LR equals the logged peak LR",
+      "result": "PASS",
+      "detail": "config optim.lr 0.0001, history max lr 0.0001"
+    },
+    {
+      "architecture": "CNN-Transformer hybrid",
+      "check": "train.log run folder and loss",
+      "result": "PASS",
+      "detail": "loss bce, CLAHE False"
+    },
+    {
+      "architecture": "CNN-Transformer hybrid",
+      "check": "best epoch: history rule = best.pt = thresholds.json = train.log",
+      "result": "PASS",
+      "detail": "history rule 5, best.pt 5, thresholds.json 5, early stop after epoch 10 (history ends at 10)"
+    },
+    {
+      "architecture": "CNN-Transformer hybrid",
+      "check": "best.pt stored metric = history value",
+      "result": "PASS",
+      "detail": "best.pt val_macro_auroc 0.8119301964559915, history 0.8119301964559915"
+    },
+    {
+      "architecture": "CNN-Transformer hybrid",
+      "check": "best.pt SHA-256 = thresholds.json checkpoint_sha256",
+      "result": "PASS",
+      "detail": "1397de0f10269c377ad6ac09f6ad4c5d6773e8cde6e0bde8f40870ad018be519"
+    },
+    {
+      "architecture": "CNN-Transformer hybrid",
+      "check": "thresholds tuned on validation (method f1)",
+      "result": "PASS",
+      "detail": "tuned_on=validation, method=f1, n=3802"
+    },
+    {
+      "architecture": "CNN-Transformer hybrid",
+      "check": "re-scored validation predictions = saved validation_predictions.csv",
+      "result": "PASS",
+      "detail": "3,802 rows, same image order and labels; max |prob difference| 7.93e-04"
+    },
+    {
+      "architecture": "CNN-Transformer hybrid",
+      "check": "re-scored macro AUROC = saved validation metrics = history best",
+      "result": "PASS",
+      "detail": "re-scored 0.811922, saved 0.811930, history 0.811930"
+    },
+    {
+      "architecture": "CNN-Transformer hybrid",
+      "check": "thresholds re-derived from re-scored validation predictions",
+      "result": "PASS",
+      "detail": "max |threshold difference| 3.76e-03"
+    }
+  ]
+}

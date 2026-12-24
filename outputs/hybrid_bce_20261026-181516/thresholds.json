@@ -1,0 +1,23 @@
+{
+  "labels": [
+    "Pneumonia",
+    "Atelectasis",
+    "Cardiomegaly",
+    "Effusion",
+    "Fibrosis"
+  ],
+  "method": "f1",
+  "thresholds": {
+    "Pneumonia": 0.08866234868764877,
+    "Atelectasis": 0.2730894684791565,
+    "Cardiomegaly": 0.38416099548339844,
+    "Effusion": 0.20529620349407196,
+    "Fibrosis": 0.09670579433441162
+  },
+  "tuned_on": "validation",
+  "n_validation_images": 3802,
+  "checkpoint": "best.pt",
+  "checkpoint_sha256": "1397de0f10269c377ad6ac09f6ad4c5d6773e8cde6e0bde8f40870ad018be519",
+  "best_epoch": 5,
+  "created": "2026-10-26 18:44:15"
+}

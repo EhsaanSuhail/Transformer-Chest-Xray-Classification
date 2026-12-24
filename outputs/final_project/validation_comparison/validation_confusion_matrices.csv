@@ -1,0 +1,16 @@
+split,architecture,finding,threshold,tp,fp,fn,tn
+validation,DenseNet-121,Pneumonia,0.15843459963798523,45,213,123,3421
+validation,DenseNet-121,Atelectasis,0.29614511132240295,1195,796,383,1428
+validation,DenseNet-121,Cardiomegaly,0.4543208181858063,205,141,144,3312
+validation,DenseNet-121,Effusion,0.281109482049942,1345,540,282,1635
+validation,DenseNet-121,Fibrosis,0.23775286972522736,108,123,160,3411
+validation,ViT-S/16,Pneumonia,0.19223588705062866,49,260,119,3374
+validation,ViT-S/16,Atelectasis,0.4144248068332672,1219,817,359,1407
+validation,ViT-S/16,Cardiomegaly,0.2848743498325348,207,132,142,3321
+validation,ViT-S/16,Effusion,0.27250829339027405,1320,526,307,1649
+validation,ViT-S/16,Fibrosis,0.12189465761184692,105,174,163,3360
+validation,CNN-Transformer hybrid,Pneumonia,0.08866234868764877,66,532,102,3102
+validation,CNN-Transformer hybrid,Atelectasis,0.2730894684791565,1292,994,286,1230
+validation,CNN-Transformer hybrid,Cardiomegaly,0.38416099548339844,184,119,165,3334
+validation,CNN-Transformer hybrid,Effusion,0.20529620349407196,1350,524,277,1651
+validation,CNN-Transformer hybrid,Fibrosis,0.09670579433441162,133,273,135,3261

@@ -1,0 +1,22 @@
+architecture,run,phase,seed,lr,new_layers_lr,epoch_limit,drop_rate,layer_decay,clahe,best_epoch,epochs_run,best_val_macro_auroc,best_val_macro_ap,best_val_loss,same_config_as_frozen_run
+CNN-Transformer hybrid,hybrid_bce_20261026-181516,baseline,42,0.0001,0.0001,30,0.0,,False,5.0,10,0.8119,0.5153,0.3246,True
+CNN-Transformer hybrid,hybrid_bce_clahe_20261027-023241,clahe_ablation,42,0.0001,0.0001,30,0.0,,True,5.0,10,0.8095,0.5124,0.3263,False
+DenseNet-121,cnn_bce_20261026-171105,baseline,42,0.0001,0.0001,30,0.0,,False,5.0,10,0.8231,0.5353,0.3182,True
+DenseNet-121,cnn_bce_clahe_20261026-184738,clahe_ablation,42,0.0001,0.0001,30,0.0,,True,4.0,9,0.8155,0.5206,0.3199,False
+DenseNet-121,L1_llrd_decay08_s42,llrd,42,0.0001,0.0001,30,0.0,0.8,False,5.0,10,0.8187,0.5287,0.3222,False
+DenseNet-121,lrtune_C1_cnn_bce_lr3e-5_head1e-4_s42,lr_tuning,42,3e-05,0.0001,30,0.0,,False,5.0,10,0.8135,0.5199,0.3224,False
+DenseNet-121,lrtune_C2_cnn_bce_lr1e-5_head1e-4_s42,lr_tuning,42,1e-05,0.0001,30,0.0,,False,8.0,13,0.8021,0.5032,0.3277,False
+DenseNet-121,lrtune_C3_cnn_bce_lr3e-5_head3e-5_s42,lr_tuning,42,3e-05,3e-05,30,0.0,,False,5.0,10,0.8143,0.522,0.322,False
+DenseNet-121,R1_dropout_s42,regularisation,42,0.0001,0.0001,30,0.2,,False,5.0,10,0.822,0.5366,0.3153,False
+DenseNet-121,R2_augment_s42,regularisation,42,0.0001,0.0001,30,0.0,,False,5.0,10,0.825,0.5396,0.3142,False
+DenseNet-121,schedule_S1_densenet_cosine12_s42,schedule_optimization,42,0.0001,0.0001,12,0.0,,False,5.0,10,0.8274,0.5383,0.3158,False
+DenseNet-121,D1_baseline_s43,seed_replication,43,0.0001,0.0001,30,0.0,,False,6.0,11,0.814,0.5189,0.3345,True
+DenseNet-121,D2_schedule_s43,seed_replication,43,0.0001,0.0001,12,0.0,,False,3.0,8,0.8166,0.5193,0.3169,False
+DenseNet-121,D3_baseline_s44,seed_replication,44,0.0001,0.0001,30,0.0,,False,5.0,10,0.8151,0.5269,0.32,True
+DenseNet-121,D4_schedule_s44,seed_replication,44,0.0001,0.0001,12,0.0,,False,5.0,10,0.8169,0.5271,0.3217,False
+ViT-S/16,vit_bce_20261026-173948,baseline,42,5e-05,5e-05,30,0.0,,False,10.0,15,0.8187,0.5245,0.3271,True
+ViT-S/16,vit_bce_clahe_20261026-191226,clahe_ablation,42,5e-05,5e-05,30,0.0,,True,9.0,14,0.819,0.5201,0.3267,False
+ViT-S/16,lrtune_V1_vit_bce_lr2e-5_head5e-5_s42,lr_tuning,42,2e-05,5e-05,30,0.0,,False,10.0,15,0.8205,0.5251,0.3205,False
+ViT-S/16,lrtune_V2_vit_bce_lr1e-5_head5e-5_s42,lr_tuning,42,1e-05,5e-05,30,0.0,,False,11.0,16,0.8183,0.5231,0.323,False
+ViT-S/16,lrtune_V3_vit_bce_lr2e-5_head2e-5_s42,lr_tuning,42,2e-05,2e-05,30,0.0,,False,10.0,15,0.8207,0.5278,0.321,False
+ViT-S/16,schedule_S2_vit_cosine15_s42,schedule_optimization,42,5e-05,5e-05,15,0.0,,False,9.0,14,0.821,0.5258,0.3239,False

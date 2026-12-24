@@ -1,0 +1,5 @@
+Case mix per split (labels.csv only; no images opened). Phase E, after the freeze.
+Note: an identical computation was first run at about 19:54 without the audit hook; this audited re-run documents it.
+train      images 16059 patients 6830 | images/patient mean 2.35, median 1, max 43 | prevalence: Pneumonia 0.044, Atelectasis 0.417, Cardiomegaly 0.085, Effusion 0.438, Fibrosis 0.061 | no finding 0.127 | 2+ findings 0.162
+validation images  3802 patients 1708 | images/patient mean 2.23, median 1, max 47 | prevalence: Pneumonia 0.044, Atelectasis 0.415, Cardiomegaly 0.092, Effusion 0.428, Fibrosis 0.070 | no finding 0.121 | 2+ findings 0.158
+test       images  8536 patients 1239 | images/patient mean 6.89, median 4, max 90 | prevalence: Pneumonia 0.065, Atelectasis 0.384, Cardiomegaly 0.125, Effusion 0.546, Fibrosis 0.051 | no finding 0.060 | 2+ findings 0.212
