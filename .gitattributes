@@ -1,0 +1,18 @@
+# Normalise line endings to LF in the repository.
+* text=auto eol=lf
+
+# Binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
+*.pt binary
+
+# Hash-sealed records must stay byte-for-byte identical, so their line endings are never rewritten.
+outputs/final_project/model_selection/* -text
+outputs/cnn_bce_20261026-171105/config.yaml -text
+outputs/cnn_bce_20261026-171105/thresholds.json -text
+outputs/vit_bce_20261026-173948/config.yaml -text
+outputs/vit_bce_20261026-173948/thresholds.json -text
+outputs/hybrid_bce_20261026-181516/config.yaml -text
+outputs/hybrid_bce_20261026-181516/thresholds.json -text
