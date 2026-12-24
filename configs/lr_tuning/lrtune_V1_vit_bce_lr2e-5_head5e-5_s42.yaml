@@ -1,0 +1,88 @@
+# Learning-rate tuning trial V1 (plan approved 2026-11-06). vit: pretrained layers lr 2e-05, newly initialised layers (head) lr 5e-05.
+# Copied from the saved config of baseline run outputs/vit_bce_20261026-173948/config.yaml with only experiment.name,
+# optim.lr and optim.new_layers_lr changed.
+# Paths are absolute, as in the saved baseline config. Tuning uses the validation split only.
+# Run from the repository root:  python train.py --config configs/lr_tuning/lrtune_V1_vit_bce_lr2e-5_head5e-5_s42.yaml
+experiment:
+  name: lrtune_V1_vit_bce_lr2e-5_head5e-5_s42
+  output_dir: ../../outputs
+  seed: 42
+data:
+  root: ../../../CXR_5_Disease
+  image_col: Image Index
+  patient_col: Patient ID
+  image_size: 224
+  batch_size: 32
+  eval_batch_size: 64
+  num_workers: 0
+  pin_memory: true
+  train_limit: null
+  val_limit: null
+  validate_on_start: true
+  image_check: header
+  expected_counts:
+    train: 16059
+    validation: 3802
+    test: 8536
+  augment:
+    enabled: true
+    rotation_degrees: 10
+    translate: 0.05
+    brightness: 0.1
+    contrast: 0.1
+    horizontal_flip: false
+    horizontal_flip_p: 0.5
+preprocessing:
+  clahe:
+    enabled: false
+    clip_limit: 2.0
+    tile_grid_size:
+    - 8
+    - 8
+model:
+  name: vit
+  pretrained: true
+  drop_rate: 0.0
+  cnn:
+    memory_efficient: false
+  vit:
+    arch: vit_small_patch16_224
+    drop_path_rate: 0.1
+  hybrid:
+    embed_dim: 384
+    depth: 4
+    num_heads: 6
+    mlp_ratio: 4.0
+    dropout: 0.1
+    memory_efficient: false
+loss:
+  name: bce
+  pos_weight_max: null
+  focal_gamma: 2.0
+  focal_alpha: null
+optim:
+  lr: 2.0e-05
+  new_layers_lr: 5.0e-05
+  weight_decay: 0.05
+  betas:
+  - 0.9
+  - 0.999
+scheduler:
+  name: cosine
+  warmup_epochs: 2
+  min_lr_ratio: 0.02
+train:
+  epochs: 30
+  device: auto
+  amp: true
+  amp_dtype: float16
+  grad_accum_steps: 1
+  grad_clip_norm: 1.0
+  early_stopping_patience: 5
+  min_delta: 0.001
+  deterministic: false
+  progress_bar: false
+evaluation:
+  threshold_method: f1
+  bootstrap_samples: 1000
+  bootstrap_seed: 0

@@ -1,0 +1,95 @@
+# Default configuration for 5-finding multi-label chest X-ray classification.
+# Relative paths in this file are resolved against THIS file's directory.
+# Any key can be overridden from the command line, e.g.
+#   python train.py --model vit --set optim.lr=5e-5 train.epochs=20
+# The label order is fixed in code (data/dataset.py: LABELS) and is not configurable.
+
+experiment:
+  name: null                  # run folder name; default "<model>_<loss>[_clahe]_<timestamp>"
+  output_dir: ../outputs      # -> <repository>/outputs
+  seed: 42
+
+data:
+  root: ../../CXR_5_Disease   # dataset stays outside the source tree; or set CXR_DATA_ROOT
+  image_col: Image Index      # CSV column with the bare PNG filename
+  patient_col: Patient ID     # CSV column used for patient-overlap checks and bootstrap CIs
+  image_size: 224
+  batch_size: 32
+  eval_batch_size: 64
+  num_workers: 4
+  pin_memory: true
+  train_limit: null           # int -> fixed random subset of training images (quick runs only)
+  val_limit: null             # int -> fixed random subset of validation images (quick runs only)
+  validate_on_start: true     # integrity checks before training
+  image_check: header         # none | header (format/mode/size) | full (also decodes every image)
+  expected_counts: {train: 16059, validation: 3802, test: 8536}
+  augment:                    # training split only; validation/test transforms are deterministic
+    enabled: true
+    rotation_degrees: 10
+    translate: 0.05           # max shift as a fraction of width/height
+    brightness: 0.1
+    contrast: 0.1
+    horizontal_flip: false    # off by default: anatomical laterality matters (heart is left-sided)
+    horizontal_flip_p: 0.5
+
+# Optional preprocessing experiments. The default pipeline (everything above and below, with the block
+# below left disabled) is the BASELINE and is what all main experiments use.
+preprocessing:
+  clahe:                      # Contrast Limited Adaptive Histogram Equalization (OpenCV), OFF by default
+    enabled: false            # true -> applied once to every split (train/validation/test), before augmentation,
+                              #   ToTensor and Normalize. A deterministic per-image function; no test data is used.
+    clip_limit: 2.0           # > 0; higher = stronger local contrast (and more noise amplification)
+    tile_grid_size: [8, 8]    # [tiles across, tiles down]; 224 px / 8 = 28 px tiles
+  # Not shown to improve classification: judge it only with a controlled comparison on VALIDATION data
+  # (same seed, split, model and loss as the baseline run); see outputs/comparison_clahe_validation_20261027/summary.md.
+  # Run it with:  python train.py --model cnn --clahe        (baseline: python train.py --model cnn)
+
+model:
+  name: cnn                   # cnn (DenseNet-121) | vit (ViT-S/16) | hybrid (DenseNet + Transformer)
+  pretrained: true            # ImageNet weights; first conv / patch embedding adapted to 1 channel
+  drop_rate: 0.0              # dropout before the classification head
+  cnn:
+    memory_efficient: false   # checkpointing inside dense blocks: less VRAM, slower
+  vit:
+    arch: vit_small_patch16_224
+    drop_path_rate: 0.1
+  hybrid:
+    embed_dim: 384
+    depth: 4
+    num_heads: 6
+    mlp_ratio: 4.0
+    dropout: 0.1
+    memory_efficient: false
+
+loss:
+  name: bce                   # bce (baseline) | weighted_bce | focal
+  pos_weight_max: null        # optional cap for weighted_bce (pos_weight = negatives/positives in train)
+  focal_gamma: 2.0
+  focal_alpha: null           # null, or a float in (0, 1)
+
+optim:
+  lr: 1.0e-4
+  weight_decay: 0.05          # not applied to biases, norm layers, position embeddings or [CLS]
+  betas: [0.9, 0.999]
+
+scheduler:
+  name: cosine                # cosine (linear warmup + cosine decay, stepped per update) | constant
+  warmup_epochs: 1
+  min_lr_ratio: 0.01
+
+train:
+  epochs: 30
+  device: auto                # auto | cuda | cpu
+  amp: true                   # mixed precision, used on CUDA only
+  amp_dtype: float16          # float16 (with GradScaler) | bfloat16
+  grad_accum_steps: 1         # effective batch = batch_size * grad_accum_steps
+  grad_clip_norm: 1.0
+  early_stopping_patience: 5  # epochs without val macro-AUROC improvement
+  min_delta: 0.001
+  deterministic: false        # true = repeatable GPU kernels, slower
+  progress_bar: true
+
+evaluation:
+  threshold_method: f1        # f1 | youden; tuned per finding on the VALIDATION split only
+  bootstrap_samples: 1000     # patient-level bootstrap for 95% CIs on the test split (0 disables)
+  bootstrap_seed: 0
